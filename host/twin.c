@@ -2658,6 +2658,28 @@ static void sc_savetraps(void)
     EXPECT(sticky == PG_SONG2, "SAVE tapped on TRACKS: page %d, not SONG", sticky);
     tapkey(white_key[0]); wait_ms(300);
     EXPECT(Q.t[t].pat[0].n == 0, "SONG page, key 1 tapped: %d notes (0, as saved)", Q.t[t].pat[0].n);
+    /* 12. ALL, the tracks on different patterns: a key held saves the selected track in place, copies the others into
+     *     that number (their own pattern: not saved) */
+    tap(B_HOME); wait_ms(200); if (vis_on) { tap(B_HOME); wait_ms(200); }
+    press(B_SAVE); wait_ms(200); tapkey(white_key[0]); release(B_SAVE); wait_ms(300);
+    tap(B_PLAY); wait_ms(200);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[14]); release(B_SAVE); wait_ms(200);             /* TRACK */
+    trk = u; press(B_SAVE); wait_ms(200); tapkey(white_key[2]); release(B_SAVE);
+    for (int i = 0; i < 400 && Q.t[u].cur != 2; i++) wait_ms(10);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[14]); release(B_SAVE); wait_ms(200);             /* ALL */
+    int nu3 = rec_take(u, 2), nt1 = rec_take(t, 3);
+    press(B_SAVE); wait_ms(200); keydown(white_key[0]); wait_ms(1700); keyup(white_key[0]); wait_ms(200);
+    if (pat_arm == 0) tapkey(white_key[0]);
+    release(B_SAVE); wait_saved(5000); wait_ms(300);
+    EXPECT(Q.t[u].cur == 2 && keep[t].n == nt1 && Q.t[u].pat[0].n == nu3 && keep[u].n == 0,
+           "ALL, tracks on 1 and 3, key 1 held: track %d saved %d (%d); track %d on %d, pattern 1 %d (%d), pattern 3 saved %d (0)",
+           t + 1, keep[t].n, nt1, u + 1, Q.t[u].cur + 1, Q.t[u].pat[0].n, nu3, keep[u].n);
+    tap(B_PLAY); wait_ms(200);
+    /* 11. NEW: HOME held, key 3 pressed twice (the menu opening meanwhile): an empty project */
+    tap(B_HOME); wait_ms(200); seq_add(&Q, u, 0, SEQ_TPS, 60, 100); commit_trk(u); seq_copy(&Q, u, 0, 1);
+    m = msg_mark();
+    press(B_HOME); wait_ms(300); tapkey(white_key[2]); wait_ms(1000); tapkey(white_key[2]); wait_ms(300); release(B_HOME); wait_ms(300);
+    EXPECT(said_since(m, "NEW PROJECT") && !pat_used(u, 0) && !pat_used(u, 1), "HOME + key 3 twice: no empty project (%d, %d notes)", Q.t[u].pat[0].n, Q.t[u].pat[1].n);
 }
 static void sc_savestutter(void)
 {
@@ -2998,11 +3020,25 @@ static void sc_guide(void)
     press(B_SAVE); wait_ms(600); tapkey(white_key[0]); wait_ms(250); tapkey(white_key[1]); wait_ms(500); gshot("g-chain");
     release(B_SAVE); wait_ms(300);
     /* a new project (HOME held + key 3, twice), REC while stopped: REC READY */
-    press(B_HOME); wait_ms(900); keydown(white_key[2]); wait_ms(200); keyup(white_key[2]); wait_ms(300); release(B_HOME); wait_ms(300); gshot("g-new-ask");
-    press(B_HOME); wait_ms(900); keydown(white_key[2]); wait_ms(200); keyup(white_key[2]); wait_ms(300); release(B_HOME); wait_ms(600); gshot("g-new");
-    tap(B_HOME); wait_ms(300);
+    press(B_HOME); wait_ms(900); keydown(white_key[2]); wait_ms(200); keyup(white_key[2]); wait_ms(300); gshot("g-new-ask");
+    keydown(white_key[2]); wait_ms(200); keyup(white_key[2]); wait_ms(300); release(B_HOME); wait_ms(300);   /* (key 3 again, HOME still held, as the guide says) */
+    tap(B_HOME); wait_ms(2500); gshot("g-new");
     tap(B_REC); wait_ms(2200); gshot("g-rec-ready");
     tap(B_REC); wait_ms(300);
+    /* "Save your work" (last, on the new project: the screens before it stay as they were) */
+    go_trk(0); if (vis_on) { tap(B_HOME); wait_ms(200); } tap(B_PLAY); wait_ms(300);
+    tap(B_REC); wait_ms(200); for (int i = 0; i < 3; i++) { tapkey(white_key[2 * i]); wait_ms(250); } tap(B_REC); wait_ms(200);
+    press(B_SAVE); wait_ms(400); tapkey(white_key[0]); wait_ms(300); gshot("g-as-saved"); release(B_SAVE); wait_ms(300);
+    tap(B_REC); wait_ms(200); for (int i = 0; i < 3; i++) { tapkey(white_key[2 * i]); wait_ms(250); } tap(B_REC); wait_ms(200);
+    press(B_SAVE); wait_ms(300); keydown(white_key[1]); wait_ms(1700); keyup(white_key[1]); wait_saved(5000); wait_ms(300); release(B_SAVE); wait_ms(300);
+    press(B_SAVE); wait_ms(300); keydown(white_key[1]); wait_ms(1700); keyup(white_key[1]); wait_ms(300); gshot("g-save-again");
+    wait_ms(3200); release(B_SAVE); wait_ms(300);
+    press(B_SAVE); wait_ms(300); tapkey(white_key[2]); wait_ms(300); gshot("g-new-pattern"); release(B_SAVE); wait_ms(300);
+    press(B_SAVE); wait_ms(300); tapkey(white_key[0]); release(B_SAVE); wait_ms(2500);
+    press(B_HOME); wait_ms(300); tapkey(white_key[4]); release(B_HOME); wait_saved(5000); wait_ms(150); gshot("g-project-saved");
+    tap(B_REC); wait_ms(200); tapkey(white_key[6]); wait_ms(250); tap(B_REC); wait_ms(200);   /* (still playing: a note more, then stopped) */
+    { uint32_t m = msg_mark(); tap(B_PLAY); for (int i = 0; i < 300 && !said_since(m, "(AUTO)"); i++) wait_ms(100); }
+    gshot("g-autosave");
 }
 static const struct { const char *name; void (*fn)(void); } SC[] = {
     { "guide", sc_guide }, { "freetake", sc_freetake }, { "drums285", sc_drums285 }, { "savestutter", sc_savestutter }, { "savepat", sc_savepat }, { "oversave", sc_oversave }, { "recsave", sc_recsave }, { "sections", sc_sections }, { "savetraps", sc_savetraps },
