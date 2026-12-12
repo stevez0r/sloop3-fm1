@@ -38,6 +38,7 @@ run recsave recsave -                    # 3.4.1 (the monkey, seed 6): REC armed
 run selwalk selwalk -                    # 4.0.8: every button's pages, SELECT right and left
 run saveproj saveproj -                  # 4.0.4: SAVE > PROJECT (SAVE, NEW)
 run sections sections -                  # 4.0: SLOOP 2.8's sections: a pattern changes only when saved
+run savetraps savetraps -                # the guide's "Save your work": each way a take is lost or kept
 run freetake freetake -                  # 3.3.8: the free take: REC pressed late on the "1", every hit on its step
 run record-reboot reboot $O/record/flash.bin
 same record record-reboot

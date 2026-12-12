@@ -489,7 +489,7 @@ footer{color:var(--dim);font-size:13.5px;padding:28px 0 0}
       </tbody>
     </table></div>
   </div>
-  <p>While you hold <kbd>HOME</kbd>, three white keys manage the project: <span class="wk">key 1</span> OPEN, <span class="wk">key 3</span> NEW, <span class="wk">key 5</span> SAVE. See <a href="#save">Save and load</a>.</p>
+  <p>While you hold <kbd>HOME</kbd>, three white keys manage the project: <span class="wk">key 1</span> OPEN, <span class="wk">key 3</span> NEW, <span class="wk">key 5</span> SAVE. See <a href="#save">Save your work</a>.</p>
   <div class="note tip"><b>Playing on the built-in speaker?</b><p>Turn on <b>SPEAKER LOWCUT</b> in the AUDIO section. The small speaker can't play deep bass, so SLOOP rebuilds the bass as tones the speaker can play, and the drums sound fuller. Turn it off for headphones or external speakers.</p></div>
 </section>
 
@@ -590,29 +590,8 @@ footer{color:var(--dim);font-size:13.5px;padding:28px 0 0}
   <h3>Each pattern has its own sound</h3>
   <p>A pattern stores its notes and the track's sound. When you switch to another pattern, the track plays that pattern's sound. This lets the bass in the chorus sound brighter than the bass in the verse. To give all 8 patterns of a track the same sound, see <a href="#variation">Make a variation</a>.</p>
   <h3 id="kept">What SLOOP keeps, and when</h3>
-  <p>SLOOP keeps two copies of your work. Knowing the difference saves you from losing an idea.</p>
-  <figure class="dgm">
-    <svg viewBox="0 0 760 170" role="img" aria-label="What plays is autosaved; a pattern only changes when you save into it">
-      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d94a1"/></marker></defs>
-      <rect x="20" y="40" width="250" height="90" rx="12" fill="#191b21" stroke="#52a1ff"/>
-      <text x="38" y="70" font-size="15" font-weight="800" fill="#eef0f4">What plays now</text>
-      <text x="38" y="94" font-size="12.5" fill="#c9cdd6">Edit freely. SLOOP saves it</text>
-      <text x="38" y="112" font-size="12.5" fill="#c9cdd6">and plays it at power-on.</text>
-      <path d="M272 70 H478" stroke="#3ddc84" stroke-width="2" marker-end="url(#ar3)"/>
-      <text x="300" y="60" font-size="12.5" font-weight="800" fill="#3ddc84">SAVE held + key held 1.5 s</text>
-      <path d="M478 106 H272" stroke="#8d94a1" stroke-width="2" marker-end="url(#ar3)"/>
-      <text x="300" y="126" font-size="12.5" font-weight="800" fill="#c9cdd6">SAVE held + key tapped</text>
-      <rect x="490" y="40" width="250" height="90" rx="12" fill="#191b21" stroke="#3ddc84"/>
-      <text x="508" y="70" font-size="15" font-weight="800" fill="#eef0f4">Saved patterns 1–8</text>
-      <text x="508" y="94" font-size="12.5" fill="#c9cdd6">Change only when you save.</text>
-      <text x="508" y="112" font-size="12.5" fill="#c9cdd6">Switch away: SLOOP reloads it.</text>
-    </svg>
-  </figure>
-  <ul>
-    <li><b>What's playing</b>: edit it freely. SLOOP saves it a couple of seconds after your last change, and plays it again when you switch on.</li>
-    <li><b>The 8 saved patterns</b>: SLOOP changes one only when you save into it. When you switch to another pattern, SLOOP reloads the one you left as you last saved it.</li>
-  </ul>
-  <div class="note warn"><b>Save before you switch</b><p>Unsaved changes to a pattern are lost when you switch away from it. To keep them, hold <kbd>SAVE</kbd> and hold the pattern's key for 1.5 seconds first. See <a href="#save">Save your work</a>.</p></div>
+  <p>Each pattern has two versions: the one you hear and the one you saved. Recording and editing change only the one you hear, and SLOOP changes the saved version only when you save.</p>
+  <div class="note warn"><b>Save before you switch</b><p>When SLOOP leaves a pattern, it reloads that pattern's saved version, and your unsaved changes are lost. To keep them, hold <kbd>SAVE</kbd> and hold the pattern's key until the screen shows SAVED. See <a href="#save">Save your work</a>.</p></div>
 </section>
 
 <!-- ================================================================ FIRST STEPS -->
@@ -664,7 +643,7 @@ footer{color:var(--dim);font-size:13.5px;padding:28px 0 0}
       <figure class="scr"><span class="bezel"><img src="screens/g-rec.png" alt="Recording on track 2" width="240" height="240"></span></figure></li>
     <li class="step"><div class="body"><p><b>Play.</b> SLOOP places each note on the nearest step. Keep playing on the next passes to add more. A note you play again in the same place replaces the old one, so a repeated chord doesn't stack up.</p></div>
       <figure class="scr"><span class="bezel"><img src="screens/g-rec-notes.png" alt="Notes added while recording" width="240" height="240"></span></figure></li>
-    <li class="step done nofig"><div class="body"><p><b>Press <kbd>REC</kbd> again</b> to stop recording. The loop keeps playing.</p></div></li>
+    <li class="step done nofig"><div class="body"><p><b>Press <kbd>REC</kbd> again</b> to stop recording. The loop keeps playing. To keep it, <a href="#save">save it</a> before you switch patterns.</p></div></li>
   </ol>
   <h3>Start from silence</h3>
   <p>Press <kbd>REC</kbd> while stopped. SLOOP shows <span class="lcd">REC READY</span> and waits. Your first note starts the loop and becomes step 1.</p>
@@ -763,26 +742,125 @@ footer{color:var(--dim);font-size:13.5px;padding:28px 0 0}
 <section id="save" data-group="First steps">
   <p class="kicker">First steps</p>
   <h2>Save your work</h2>
-  <p>Read <a href="#kept">What SLOOP keeps, and when</a> first. In short: SLOOP saves what's playing on its own, but each of the 8 patterns changes only when you save into it.</p>
+  <div class="meta"><span>Any track</span><span>Read before you switch patterns</span></div>
+  <p class="lead">Each pattern has two versions: the one you hear and the one you saved. Recording and editing change only the one you hear. Save before you switch patterns, or SLOOP replaces your changes with the saved version.</p>
+  <figure class="dgm">
+    <svg viewBox="0 0 760 344" role="img" aria-label="What you hear and the saved patterns: saving copies what you hear into the saved pattern; tapping its key or switching patterns reloads the saved pattern. The FM-1's memory stores both when you save and when the music has been stopped for 2.5 seconds.">
+      <defs>
+        <marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3ddc84"/></marker>
+        <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5d5d"/></marker>
+        <marker id="arM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5aa8ff"/></marker>
+      </defs>
+      <rect x="20" y="20" width="230" height="150" rx="12" fill="#191b21" stroke="#fd5f18"/>
+      <text x="38" y="50" font-size="15" font-weight="800" fill="#eef0f4">What you hear</text>
+      <text x="38" y="76" font-size="12.5" fill="#c9cdd6">Recording and editing</text>
+      <text x="38" y="94" font-size="12.5" fill="#c9cdd6">change only this.</text>
+      <text x="38" y="150" font-size="12" font-weight="700" fill="#8d94a1">One per track</text>
+      <rect x="510" y="20" width="230" height="150" rx="12" fill="#191b21" stroke="#3ddc84"/>
+      <text x="528" y="50" font-size="15" font-weight="800" fill="#eef0f4">Saved patterns 1–8</text>
+      <text x="528" y="76" font-size="12.5" fill="#c9cdd6">Change only when</text>
+      <text x="528" y="94" font-size="12.5" fill="#c9cdd6">you save.</text>
+      <text x="528" y="150" font-size="12" font-weight="700" fill="#8d94a1">8 per track</text>
+      <path d="M252 82 H506" stroke="#3ddc84" stroke-width="2" marker-end="url(#arS)"/>
+      <text x="380" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3ddc84">Save</text>
+      <text x="380" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#c9cdd6">SAVE held + key held 1.5 s</text>
+      <text x="380" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#c9cdd6">or HOME + key 5</text>
+      <path d="M508 106 H254" stroke="#ff5d5d" stroke-width="2" marker-end="url(#arR)"/>
+      <text x="380" y="128" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ff5d5d">Reload: unsaved changes lost</text>
+      <text x="380" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#c9cdd6">SAVE held + key tapped,</text>
+      <text x="380" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#c9cdd6">or any switch to another pattern</text>
+      <path d="M135 172 V240" stroke="#5aa8ff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arM)"/>
+      <path d="M625 172 V240" stroke="#5aa8ff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arM)"/>
+      <text x="380" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#5aa8ff">Stored with every save, and when the music has been stopped for 2.5 s</text>
+      <rect x="20" y="244" width="720" height="84" rx="12" fill="#191b21" stroke="#5aa8ff"/>
+      <text x="38" y="274" font-size="15" font-weight="800" fill="#eef0f4">The FM-1's memory: your one project</text>
+      <text x="38" y="298" font-size="12.5" fill="#c9cdd6">Holds both. Switching on, or OPEN (HOME + key 1), brings both back.</text>
+      <text x="38" y="316" font-size="12.5" fill="#c9cdd6">To keep more than one project, save files with the web editor.</text>
+    </svg>
+  </figure>
+
+  <h3>Save everything you hear</h3>
+  <div class="split">
+    <figure class="scr" style="max-width:300px"><span class="bezel"><img src="screens/g-project-saved.png" alt="SAVED and PROJECT SAVED after HOME + key 5" width="240" height="240"></span><figcaption>HOME + key 5: SAVED</figcaption></figure>
+  <p>To keep the playing pattern on every track at once, hold <kbd>HOME</kbd> and press <span class="wk">key 5</span>. SLOOP saves each track's playing pattern, then the project. The screen shows <span class="lcd" style="color:#3ddc84">PROJECT SAVED</span>. <kbd>SAVE</kbd> blinks while SLOOP writes, then stays lit for 2 seconds.</p>
+  </div>
+  <div class="note tip"><b>Tip</b><p>Make it a habit: each time you like what you hear, hold <kbd>HOME</kbd> and press <span class="wk">key 5</span>.</p></div>
+
   <h3>Save a pattern</h3>
   <ol class="steps">
-    <li class="step"><div class="body"><p><b>Hold <kbd>SAVE</kbd>.</b> Tiles 1–8 are the selected track's patterns. The one playing is lit in the track's color.</p></div>
+    <li class="step"><div class="body"><p><b>Hold <kbd>SAVE</kbd>.</b> The screen shows SONG and tiles 1–8, the selected track's patterns. The playing pattern is lit in the track's color, and lit tiles have notes.</p></div>
       <figure class="scr"><span class="bezel"><img src="screens/g-save-held.png" alt="SAVE held: the pattern tiles" width="240" height="240"></span></figure></li>
-    <li class="step"><div class="body"><p><b>Keep holding <kbd>SAVE</kbd>, and hold the pattern's key for 1.5 seconds.</b> Its tile fills up.</p></div>
-      <figure class="scr"><span class="bezel"><img src="screens/g-save-filling.png" alt="Pattern 2's tile filling" width="240" height="240"></span></figure></li>
-    <li class="step done"><div class="body"><p><b>Release the key.</b> A green <span class="lcd" style="color:#3ddc84">SAVED</span> confirms the save, and SLOOP saves the project with it. If you save over another pattern that already has notes, SLOOP asks you to press its key once more.</p></div>
+    <li class="step"><div class="body"><p><b>Keep holding <kbd>SAVE</kbd>, and hold the playing pattern's key until its tile fills.</b> This takes 1.5 seconds.</p></div>
+      <figure class="scr"><span class="bezel"><img src="screens/g-save-filling.png" alt="A pattern's tile filling" width="240" height="240"></span></figure></li>
+    <li class="step done"><div class="body"><p><b>Release the key and <kbd>SAVE</kbd>.</b> A green <span class="lcd" style="color:#3ddc84">SAVED</span> window confirms it. Like <kbd>HOME</kbd> + <span class="wk">key 5</span>, this saves the playing pattern on every track, then the project.</p></div>
       <figure class="scr"><span class="bezel"><img src="screens/g-saved.png" alt="SAVED" width="240" height="240"></span></figure></li>
   </ol>
-  <h3>Save, open or start a project</h3>
+  <div class="split">
+    <figure class="scr" style="max-width:300px"><span class="bezel"><img src="screens/g-as-saved.png" alt="SONG with PATTERN 1 · AS SAVED" width="240" height="240"></span><figcaption>A tap: PATTERN 1 · AS SAVED</figcaption></figure>
+  <div class="note warn"><b>Hold the key, don't tap it</b><p>If you release the key before the tile fills, SLOOP reloads the pattern's saved version instead (on every track, in ALL), and the screen shows <span class="lcd">PATTERN 1 · AS SAVED</span>. Undo can't bring back your last take.</p></div>
+  </div>
+
+  <h3>Record, save, then start the next pattern</h3>
+  <ol class="steps">
+    <li class="step nofig"><div class="body"><p><b><a href="#record">Record a loop</a> in pattern 1.</b></p></div></li>
+    <li class="step nofig"><div class="body"><p><b>Save it.</b> Hold <kbd>SAVE</kbd> and hold <span class="wk">key 1</span> until the screen shows SAVED.</p></div></li>
+    <li class="step nofig"><div class="body"><p><b>Choose how pattern 2 starts.</b> For an empty pattern, hold <kbd>SAVE</kbd> and tap <span class="wk">key 2</span>. The screen shows PATTERN 2: NEW, EMPTY, and the new pattern keeps the sound that was playing. To start from a copy of pattern 1 instead, hold <kbd>SAVE</kbd>, hold <span class="wk">key 2</span> until SAVED, then tap <span class="wk">key 2</span>.</p></div></li>
+    <li class="step done nofig"><div class="body"><p><b>Record in pattern 2, then save it</b> with <kbd>SAVE</kbd> held and <span class="wk">key 2</span> held. Pattern 1 stays as you saved it.</p></div></li>
+  </ol>
+  <div class="note"><b>Note</b><p>SLOOP starts in ALL each time you switch on, so a pattern key switches every track and an empty pattern silences them all. To switch only the selected track, hold <kbd>SAVE</kbd> and press <span class="wk">key 15</span> so its tile shows TRACK.</p></div>
+
+  <h3>Move between patterns</h3>
+  <p>Hold <kbd>SAVE</kbd>, then use the pattern keys. While the music plays, SLOOP switches at the start of the next bar.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>To</th><th>With <kbd>SAVE</kbd> held</th><th>The screen shows</th></tr></thead>
+    <tbody>
+      <tr><td>Play another saved pattern</td><td>Tap its key</td><td>PATTERN 3 ON THE BAR</td></tr>
+      <tr><td>Start an empty pattern</td><td>Tap an unlit tile's key</td><td>PATTERN 2: NEW, EMPTY</td></tr>
+      <tr><td>Copy what you hear into an empty pattern</td><td>Hold its key 1.5 s</td><td>PATTERN 2 FROM 1 · SAVING, then SAVED</td></tr>
+      <tr><td>Copy over a pattern that has notes</td><td>Hold its key 1.5 s, release it, then press it again within 3 s</td><td>AGAIN: SAVE INTO 2, then SAVED</td></tr>
+      <tr><td>Throw away changes to the playing pattern</td><td>Tap its key</td><td>PATTERN 1 · AS SAVED</td></tr>
+      <tr><td>Chain patterns</td><td>Tap two or more keys in order. See <a href="#chain">Chain patterns</a>.</td><td>CHAIN 1 2</td></tr>
+    </tbody>
+  </table></div>
+  <div class="screens">
+    <figure class="scr"><span class="bezel"><img src="screens/g-new-pattern.png" alt="PATTERN 3: NEW, EMPTY, its tile blinking" width="240" height="240"></span><figcaption>An empty pattern waits for the bar</figcaption></figure>
+    <figure class="scr"><span class="bezel"><img src="screens/g-save-again.png" alt="AGAIN: SAVE INTO 2, its tile blinking" width="240" height="240"></span><figcaption>Over a pattern with notes: press again</figcaption></figure>
+  </div>
+  <p>Each time SLOOP leaves a pattern, it reloads that pattern's saved version. This happens when you switch, when a chain moves on, and while a song plays, so save before you record in a chain or a song. A copy takes your unsaved changes, but the pattern you copied from keeps its saved version.</p>
+  <div class="note"><b>When tracks play different patterns</b><p>In ALL, holding a pattern's key saves every track into that pattern number. A track that's playing a different pattern gets copied into that number instead, keeps playing its own pattern, and that pattern isn't saved. For example, if the drums play pattern 3 and you hold <span class="wk">key 1</span>, SLOOP copies the drums into pattern 1 and pattern 3 keeps its old saved version. To save every track where it is, hold <kbd>HOME</kbd> and press <span class="wk">key 5</span>.</p></div>
+  <p>The same actions are also on a page. On a sound's page, tap <kbd>SAVE</kbd> until the screen shows PATTERNS, and turn <span class="kn k1">PAT</span> to choose a pattern. To confirm <span class="kn k2">ERASE</span>, <span class="kn k3">LOAD</span> or <span class="kn k4">SAVE</span>, turn its knob right twice.</p>
+
+  <h3>Clear and delete</h3>
+  <p>Clearing notes changes only what you hear, so you can undo it, and the saved version comes back if you don't save. Deleting a saved pattern can't be undone.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>To</th><th>Do this</th><th>Undo</th></tr></thead>
+    <tbody>
+      <tr><td>Erase one note</td><td>Hold <kbd>EDIT</kbd> and press its key. See <a href="#undo">Fix mistakes</a>.</td><td>Yes</td></tr>
+      <tr><td>Clear the selected track's playing pattern</td><td>Hold <kbd>REC</kbd> for 2 seconds (TRACK ERASED). Or, on a sound's page, tap <kbd>SAVE</kbd> until TOOLS and turn <span class="kn k1">CLRSQ</span> right twice.</td><td>Yes</td></tr>
+      <tr><td>Delete a saved pattern</td><td>On PATTERNS, turn <span class="kn k1">PAT</span> to choose it, then turn <span class="kn k2">ERASE</span> right twice. In ALL, SLOOP empties that pattern on every track. If the pattern is playing, you hear it until you switch away.</td><td>No</td></tr>
+      <tr><td>Reset the track's sound</td><td>On TOOLS, turn <span class="kn k2">INIT</span> right twice</td><td>No</td></tr>
+      <tr><td>Delete one of your saved sounds</td><td>On USER, turn <span class="kn k1">SLOT</span> to choose it, then turn <span class="kn k3">ERASE</span> right twice</td><td>No</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Open, start and keep projects</h3>
+  <p>The FM-1 holds one project: all 5 tracks, their 8 patterns each, the song and the sounds.</p>
   <div class="tbl"><table>
     <thead><tr><th>To</th><th>Do this</th></tr></thead>
     <tbody>
       <tr><td>Save the project</td><td>Hold <kbd>HOME</kbd> and press <span class="wk">key 5</span>. Or, on TRACKS, tap <kbd>SAVE</kbd> twice for PROJECT and turn <span class="kn k1">SAVE</span> right.</td></tr>
-      <tr><td>Go back to the saved project</td><td>Hold <kbd>HOME</kbd> and press <span class="wk">key 1</span> (OPEN). If you've changed anything, SLOOP asks you to press again.</td></tr>
-      <tr><td>Start an empty project</td><td>Hold <kbd>HOME</kbd> and press <span class="wk">key 3</span> twice, or turn PROJECT's <span class="kn k2">NEW</span> right.</td></tr>
+      <tr><td>Go back to the stored project</td><td>Hold <kbd>HOME</kbd> and press <span class="wk">key 1</span> (OPEN). If anything has changed, the screen shows AGAIN: CHANGES LOST: press <span class="wk">key 1</span> again.</td></tr>
+      <tr><td>Start an empty project</td><td>Hold <kbd>HOME</kbd> and press <span class="wk">key 3</span> twice, or turn PROJECT's <span class="kn k2">NEW</span> right twice.</td></tr>
+      <tr><td>Keep several projects</td><td>Save each as a file with the <a href="#backup">web editor</a>.</td></tr>
     </tbody>
   </table></div>
   <figure class="scr" style="max-width:240px"><span class="bezel"><img src="screens/g-project.png" alt="The PROJECT page" width="240" height="240"></span><figcaption>PROJECT 3/3: SAVE, NEW, LOAD</figcaption></figure>
+  <div class="split">
+    <figure class="scr" style="max-width:300px"><span class="bezel"><img src="screens/g-autosave.png" alt="TRACKS with PROJECT SAVED (AUTO)" width="240" height="240"></span><figcaption>The autosave</figcaption></figure>
+  <p>SLOOP also stores the project by itself when the music has been stopped and you haven't touched anything for 2.5 seconds, at most every 20 seconds. The title line shows PROJECT SAVED (AUTO). This autosave stores what you hear without saving it into its pattern, so after you switch on, SLOOP plays what you left and your saved patterns are unchanged. OPEN goes back to the last version SLOOP stored, which may be an autosave.</p>
+  </div>
+  <div class="note warn"><b>Stop before you switch off</b><p>SLOOP never autosaves while the music plays. Before you switch off, save, or stop and wait for PROJECT SAVED (AUTO). Don't switch off while <kbd>SAVE</kbd> blinks.</p></div>
+
   <h3>Save a sound</h3>
   <p>A sound you've shaped stays with its pattern. To use it in other projects, save it in one of your 32 sound slots.</p>
   <ol class="steps">
@@ -791,7 +869,18 @@ footer{color:var(--dim);font-size:13.5px;padding:28px 0 0}
     <li class="step done"><div class="body"><p><b>Turn <span class="kn">SELECT</span> to USER.</b> Turn <span class="kn k1">SLOT</span> to choose a slot, then turn <span class="kn k4">SAVE</span> right. The sound appears in the YOURS category.</p></div>
       <figure class="scr"><span class="bezel"><img src="screens/g-save-user.png" alt="SAVE, USER page" width="240" height="240"></span></figure></li>
   </ol>
-  <div class="note tip"><b>One project on the FM-1</b><p>The FM-1 holds one project, with room for all 5 tracks × 8 patterns × 128 steps. Keep as many others as you like as files on your computer with the <a href="#backup">web editor</a>.</p></div>
+
+  <h3 id="lost">If your work disappeared</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>What you saw</th><th>What happened</th><th>Next time</th></tr></thead>
+    <tbody>
+      <tr><td>PATTERN 1 · AS SAVED</td><td>You tapped the playing pattern's key with <kbd>SAVE</kbd> held, or released it before the tile filled. SLOOP reloaded the saved version.</td><td>Hold the key until SAVED, or press <kbd>HOME</kbd> + <span class="wk">key 5</span>.</td></tr>
+      <tr><td>PATTERN 2 ON THE BAR, or a chain or song playing</td><td>SLOOP left the pattern and reloaded its saved version.</td><td>Save before you switch. Stop the chain or song before you record.</td></tr>
+      <tr><td>SONG, after you tapped <kbd>SAVE</kbd></td><td>Tapping <kbd>SAVE</kbd> on TRACKS opens the song's pages, where the pattern keys switch patterns without <kbd>SAVE</kbd> held. Tapping <kbd>SAVE</kbd> never saves.</td><td>Tap <kbd>HOME</kbd> to leave, then hold <kbd>SAVE</kbd> to save.</td></tr>
+      <tr><td>Your last changes are gone after you switched on</td><td>The music was playing when you switched off, so SLOOP hadn't autosaved.</td><td>Stop and wait for PROJECT SAVED (AUTO), or save, first.</td></tr>
+      <tr><td>AGAIN: CHANGES LOST</td><td>You pressed OPEN twice, and SLOOP went back to the stored project.</td><td>Press OPEN only to undo everything since SLOOP last stored the project.</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <!-- ================================================================ GOING FURTHER -->
@@ -1412,6 +1501,7 @@ footer{color:var(--dim);font-size:13.5px;padding:28px 0 0}
   <div class="tbl"><table>
     <tbody>
       <tr><td><b>Arpeggiator</b></td><td>Plays the notes of a held chord one at a time, in rhythm</td></tr>
+      <tr><td><b>Autosave</b></td><td>SLOOP storing the project by itself once the music has been stopped for 2.5 seconds</td></tr>
       <tr><td><b>BPM</b></td><td>Beats per minute: the tempo</td></tr>
       <tr><td><b>Chain</b></td><td>Patterns set to play one after another, then repeat</td></tr>
       <tr><td><b>Condition</b></td><td>A rule that decides when a step plays, such as 1 OF 4 or 50 %</td></tr>
