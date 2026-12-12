@@ -2572,6 +2572,93 @@ static void sc_sections(void)
     EXPECT(chain_on && chain_n == 2 && chain[0] == 0 && chain[1] == 2, "SAVE + 1, 3 tapped: no chain (%d, %d)", chain_on, chain_n);
     tap(B_PLAY); wait_ms(200);
 }
+/* the guide's "Save your work" (docs/guide/guide.src.html #save), each claim it makes: a take lost by SAVE + its key
+ * tapped (not held), switching away, a chain moving on; kept by SAVE + its key held, HOME + key 5; the autosave only
+ * when stopped; OPEN back to the last write, the autosave's too; CLRSQ and ERASE */
+static int rec_take(int t, int nkeys)                      /* a take played on track t; its notes */
+{
+    trk = t; tap(B_REC); wait_ms(200);
+    for (int i = 0; i < nkeys; i++) { tapkey(white_key[2 * i]); wait_ms(250); }
+    tap(B_REC); wait_ms(200);
+    return Q.t[t].pat[Q.t[t].cur].n;
+}
+static void sc_savetraps(void)
+{
+    boot_wait();
+    new_project(0); wait_ms(200);
+    int t = POS[0], u = POS[1];
+    tap(B_HOME); wait_ms(200); tap(B_PLAY); wait_ms(300);
+    /* 1. the trap: a take, then SAVE + its key tapped (let go before 1.5 s): the take gone, undo can't bring it back */
+    int n = rec_take(t, 3);
+    EXPECT(n >= 3, "the take: %d notes (3)", n);
+    uint32_t m = msg_mark();
+    press(B_SAVE); wait_ms(200); keydown(white_key[0]); wait_ms(800); keyup(white_key[0]); release(B_SAVE); wait_ms(300);
+    EXPECT(said_since(m, "AS SAVED") && Q.t[t].pat[0].n == 0, "SAVE + 1 for 0.8 s: %d notes left (0, AS SAVED)", Q.t[t].pat[0].n);
+    press(B_EDIT); tap(BTN_OCT_DOWN); tap(BTN_OCT_DOWN); tap(BTN_OCT_DOWN); release(B_EDIT); wait_ms(200);
+    EXPECT(Q.t[t].pat[0].n < n, "undo brought the take back (%d notes)", Q.t[t].pat[0].n);
+    /* 2. SAVE + its key held 1.5 s: saved; tapped afterwards, it stays */
+    seq_clear(&Q, t); n = rec_take(t, 3);
+    press(B_SAVE); wait_ms(200); keydown(white_key[0]); wait_ms(1700); keyup(white_key[0]); release(B_SAVE); wait_saved(5000); wait_ms(300);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[0]); release(B_SAVE); wait_ms(300);
+    EXPECT(Q.t[t].pat[0].n == n, "held 1.5 s, then tapped: %d notes (%d)", Q.t[t].pat[0].n, n);
+    /* (TRACK too: the key of the pattern playing, held, saves every track's pattern playing, as HOME + key 5) */
+    press(B_SAVE); wait_ms(200); tapkey(white_key[14]); release(B_SAVE); wait_ms(200);
+    int nu = rec_take(u, 2); trk = t;
+    press(B_SAVE); wait_ms(200); keydown(white_key[0]); wait_ms(1700); keyup(white_key[0]); release(B_SAVE); wait_saved(5000); wait_ms(300);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[14]); release(B_SAVE); wait_ms(200);
+    EXPECT(scope_one == 0 && keep[u].n == nu, "TRACK, track %d's key held: track %d saved with %d notes (%d)", t + 1, u + 1, keep[u].n, nu);
+    seq_clear(&Q, u); commit_trk(u);
+    /* 3. EVERY: a tap reloads every track's pattern (ALL); HOME + key 5 saves every track's */
+    nu = rec_take(u, 2);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[0]); release(B_SAVE); wait_ms(300);
+    EXPECT(Q.t[u].pat[0].n == 0, "ALL: track %d's take kept by a tap on 1 (%d notes)", u + 1, Q.t[u].pat[0].n);
+    nu = rec_take(u, 2); n = rec_take(t, 4);
+    m = msg_mark();
+    press(B_HOME); wait_ms(100); tapkey(white_key[4]); release(B_HOME); wait_saved(5000); wait_ms(300);
+    EXPECT(said_since(m, "PROJECT SAVED"), "HOME + key 5: no PROJECT SAVED");
+    press(B_SAVE); wait_ms(200); tapkey(white_key[0]); release(B_SAVE); wait_ms(300);
+    EXPECT(Q.t[t].pat[0].n == n && Q.t[u].pat[0].n == nu, "HOME + key 5, then tapped: %d and %d notes (%d, %d)", Q.t[t].pat[0].n, Q.t[u].pat[0].n, n, nu);
+    /* 4. switching away: the pattern left comes back as saved */
+    rec_take(t, 5);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[1]); release(B_SAVE);
+    for (int i = 0; i < 400 && Q.t[t].cur != 1; i++) wait_ms(10);
+    EXPECT(Q.t[t].cur == 1 && Q.t[t].pat[0].n == n, "pattern 2 played: pattern 1 has %d notes (%d, as saved)", Q.t[t].pat[0].n, n);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[0]); release(B_SAVE);
+    for (int i = 0; i < 400 && Q.t[t].cur != 0; i++) wait_ms(10);
+    /* 5. a chain moving on: the same */
+    press(B_SAVE); wait_ms(200); tapkey(white_key[0]); wait_ms(80); tapkey(white_key[1]); release(B_SAVE); wait_ms(100);
+    for (int i = 0; i < 400 && Q.t[t].cur != 0; i++) wait_ms(10);
+    seq_add(&Q, t, 2 * SEQ_TPS, SEQ_TPS, 71, 100);
+    for (int i = 0; i < 600 && Q.t[t].cur != 1; i++) wait_ms(10);
+    EXPECT(Q.t[t].cur == 1 && Q.t[t].pat[0].n == n, "the chain moved on: pattern 1 has %d notes (%d)", Q.t[t].pat[0].n, n);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[0]); release(B_SAVE);
+    for (int i = 0; i < 400 && Q.t[t].cur != 0; i++) wait_ms(10);
+    /* 6. the autosave: never while it plays; stopped and untouched, it writes */
+    seq_add(&Q, t, 6 * SEQ_TPS, SEQ_TPS, 72, 100);
+    m = msg_mark(); wait_ms(25000);
+    EXPECT(!said_since(m, "(AUTO)"), "an autosave while it plays");
+    tap(B_PLAY); wait_ms(4000);
+    EXPECT(said_since(m, "(AUTO)"), "stopped 4 s: no autosave");
+    /* 7. OPEN: back to the last write, the autosave's too (the take there, its pattern as saved apart) */
+    int live = Q.t[t].pat[0].n;
+    press(B_HOME); wait_ms(100); tapkey(white_key[0]); release(B_HOME); wait_ms(500);
+    EXPECT(Q.t[t].pat[0].n == live && keep[t].n == n, "OPEN: %d notes playing (%d), %d saved (%d)", Q.t[t].pat[0].n, live, keep[t].n, n);
+    /* 8. CLRSQ: the pattern playing emptied, undoable; not saved: back as saved when tapped */
+    tools_knob(0, 1); tools_knob(0, 1);
+    EXPECT(Q.t[t].pat[0].n == 0, "CLRSQ: %d notes left", Q.t[t].pat[0].n);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[0]); release(B_SAVE); wait_ms(300);
+    EXPECT(Q.t[t].pat[0].n == n, "CLRSQ, then tapped: %d notes (%d)", Q.t[t].pat[0].n, n);
+    /* 9. PATTERNS > ERASE on the pattern playing: its saved copy emptied, it plays on until left */
+    sp_sel = 0; pat_page_knob(1, 1); pat_page_knob(1, 1); wait_saved(5000);
+    EXPECT(Q.t[t].pat[0].n == n && keep[t].n == 0, "ERASE: %d playing (%d), %d saved (0)", Q.t[t].pat[0].n, n, keep[t].n);
+    press(B_SAVE); wait_ms(200); tapkey(white_key[0]); release(B_SAVE); wait_ms(300);
+    EXPECT(Q.t[t].pat[0].n == 0, "ERASE, then tapped: %d notes (0)", Q.t[t].pat[0].n);
+    /* 10. SAVE tapped on TRACKS saves nothing: the SONG page, where the pattern keys work without SAVE held */
+    n = rec_take(t, 2); tap(B_HOME); wait_ms(200); tap(B_SAVE); wait_ms(200);
+    EXPECT(sticky == PG_SONG2, "SAVE tapped on TRACKS: page %d, not SONG", sticky);
+    tapkey(white_key[0]); wait_ms(300);
+    EXPECT(Q.t[t].pat[0].n == 0, "SONG page, key 1 tapped: %d notes (0, as saved)", Q.t[t].pat[0].n);
+}
 static void sc_savestutter(void)
 {
     boot_wait();
@@ -2918,7 +3005,7 @@ static void sc_guide(void)
     tap(B_REC); wait_ms(300);
 }
 static const struct { const char *name; void (*fn)(void); } SC[] = {
-    { "guide", sc_guide }, { "freetake", sc_freetake }, { "drums285", sc_drums285 }, { "savestutter", sc_savestutter }, { "savepat", sc_savepat }, { "oversave", sc_oversave }, { "recsave", sc_recsave }, { "sections", sc_sections },
+    { "guide", sc_guide }, { "freetake", sc_freetake }, { "drums285", sc_drums285 }, { "savestutter", sc_savestutter }, { "savepat", sc_savepat }, { "oversave", sc_oversave }, { "recsave", sc_recsave }, { "sections", sc_sections }, { "savetraps", sc_savetraps },
     { "boot", sc_boot }, { "reboot", sc_reboot }, { "sounds", sc_sounds }, { "ukit", sc_ukit }, { "pages", sc_pages }, { "record", sc_record },
     { "powercut", sc_powercut }, { "aftercut", sc_after_cut }, { "sample", sc_sample }, { "editor", sc_editor },
     { "monkey", sc_monkey }, { "import", sc_import }, { "midi", sc_midi }, { "rescue", sc_rescue }, { "calib", sc_calib }, { "settings", sc_settings }, { "play", sc_play }, { "levels", sc_levels }, { "mixui", sc_mixui }, { "fx", sc_fx }, { "editor2", sc_editor2 }, { "serve", sc_serve }, { "vis", sc_vis }, { "banksave", sc_banksave }, { "punch", sc_punch }, { "film", sc_film }, { "inst", sc_inst }, { "lowend", sc_lowend }, { "tour", sc_tour }, { "saveproj", sc_saveproj }, { "selwalk", sc_selwalk }, { "punchsnd", sc_punchsnd }, { "midiimp", sc_midiimp }, { "arpall", sc_arpall }, { "chordrec", sc_chordrec }, { "songeng", sc_songeng }, { "midi2", sc_midi2 }, { "film2", sc_film2 }, { "bigproj", sc_bigproj }, { "bigcut", sc_bigcut }, { "punch2", sc_punch2 }, { "crumb", sc_crumb }, { "nan", sc_nan } };
