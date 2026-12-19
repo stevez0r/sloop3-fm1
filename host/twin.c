@@ -1211,11 +1211,11 @@ static void sc_editor2(void)
     int np = preset_named("RHODES"); live(10, 4, np & 255, np >> 8, rep); EXPECT(preset_of[4] == np, "LIVE: preset (%d %d)", preset_of[4], np);
     live(13, 1250 & 255, 1250 >> 8, 30, rep); EXPECT(fabsf(Q.bpm - 125.0f) < 0.01f && Q.swing == 30, "LIVE: bpm swing");
     live(12, 1, 0, 0, rep); wait_ms(100); EXPECT(S.throw_rev.tgt > 0.5f, "LIVE: throw"); live(12, 0, 0, 0, rep);
-    /* the virtual panel: GLO held + white key 1 mutes track 1 (as on the FM-1) */
-    int m0 = Q.t[0].mute;
+    /* the virtual panel: GLO held + white key 1 mutes the track shown 1st (as on the FM-1) */
+    int m0 = Q.t[AT[0]].mute;
     live(1, B_GLO, 1, 0, rep); wait_ms(60); live(2, white_key[0], 1, 0, rep); wait_ms(60); live(2, white_key[0], 0, 0, rep); wait_ms(60); live(1, B_GLO, 0, 0, rep); wait_ms(200);
-    EXPECT(Q.t[0].mute != m0, "LIVE: GLO + key 1 from the editor did not mute track 1");
-    if (Q.t[0].mute) seq_mute(&Q, 0, 0);
+    EXPECT(Q.t[AT[0]].mute != m0, "LIVE: GLO + key 1 from the editor did not mute track 1");
+    if (Q.t[AT[0]].mute) seq_mute(&Q, AT[0], 0);
     live(3, ENC_ALGORITHM, 1, 0, rep); wait_ms(200);
     live(16, 1, 0, SEQ_DIV_8, rep); EXPECT(Q.t[1].div == SEQ_DIV_8 && rep[1 + 45 + 22 + 18] == SEQ_DIV_8, "LIVE: DIV");
     live(16, 1, 0, SEQ_DIV_16, rep);
@@ -2600,7 +2600,7 @@ static void sc_sounds(void)
     turn(ENC_SELECT, 1); EXPECT(sticky == PG_SND, "SELECT right of VOICE 2: page %d", sticky);
     /* the drum track: the kits */
     tap(B_HOME); wait_ms(200);
-    for (int i = 0; i < NTRK && !is_drum(trk); i++) { turn(ENC_ALGORITHM, 1); wait_ms(100); }
+    for (int i = 0; i < NTRK && !is_drum(trk); i++) { turn(ENC_ALGORITHM, -1); wait_ms(100); }   /* (the drums: shown 1st) */
     EXPECT(is_drum(trk), "no drum track chosen");
     int k0 = preset_of[trk]; turn(ENC_PRESETS, 1); wait_ms(200);
     EXPECT(sticky == PG_SND && sb_cat == K_KIT + 1 && preset_of[trk] != k0 && gb_presets[preset_origin(preset_of[trk])].kind == K_KIT, "the drum track's PRESETS: page %d, category %d", sticky, sb_cat);
@@ -2667,7 +2667,7 @@ static void sc_sections(void)
 {
     boot_wait();
     new_project(0); wait_ms(200);
-    int t = POS[0]; trk = t; tap(B_HOME); wait_ms(200);
+    int t = AT[1]; trk = t; tap(B_HOME); wait_ms(200);
     seq_add(&Q, t, 0, SEQ_TPS, 60, 100); seq_add(&Q, t, 4 * SEQ_TPS, SEQ_TPS, 62, 100);
     /* saved: SAVE + 1 held (the one playing) */
     press(B_SAVE); wait_ms(300); keydown(white_key[0]); wait_ms(1700); keyup(white_key[0]); release(B_SAVE); wait_saved(5000); wait_ms(300);
@@ -2724,7 +2724,7 @@ static void sc_savetraps(void)
 {
     boot_wait();
     new_project(0); wait_ms(200);
-    int t = POS[0], u = POS[1];
+    int t = AT[1], u = AT[2];
     tap(B_HOME); wait_ms(200); tap(B_PLAY); wait_ms(300);
     /* 1. the trap: a take, then SAVE + its key tapped (let go before 1.5 s): the take gone, undo can't bring it back */
     int n = rec_take(t, 3);

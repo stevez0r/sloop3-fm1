@@ -16,7 +16,7 @@
  *          pick the sound, as on SLOOP
  *   GLO    tap: GLOBAL (tempo, swing, click, level), again: TEXTURE 2/6 and 3/6, MIDI 4/6 (IN, OUT, SYNC, CLK),
  *          5/6 (the drums' notes, REMOTE, FX CH, BEND; USB, what came) and REC 6/6 (a track changed while recording: REC stops or goes on; START) · GLO + F#3: MIDI LEARN · hold: MIX (1-5 mute, 6-10 solo, the tracks in order; 11 fill,
- *          12 fill bar, 16 tap tempo; KNOB 1-4 the levels, PRESETS track 5's)
+ *          12 fill bar, 16 tap tempo; KNOB the selected track's level, pan, sends)
  *   SAVE   tap: SONG, its keys free (again: SONG 2/2, the song's lines by hand: KNOB LINE PAT BARS LINES; again: back) · tapped twice: the project saved · hold: SONG (1-8 the pattern at the next bar, 15 CHAIN: the patterns touched next play in turn, 13 loop / song, 14 SONG REC, 16 every track / this)
  *   EDIT   tap: the engine's pages (OSC, FILTER, VOICE, PLUS: POLY / MONO / LEGATO, GLIDE, PRIO; USER SOUNDS: your 32;
  *          FAVS: your 16 favourites, first in PRESETS; drums: the kit, its sounds)
@@ -170,10 +170,10 @@ enum { HK_OPEN = 0, HK_NEW = 2, HK_SAVE = 4 };      /* (3.3.6) HOME held: the wh
 static uint32_t proj_at, saving_len, save_retry, home_arm_t; static int home_arm;          /* (3.3.5) the saved copy's data in the flash; the length being saved; saves begun again */
 
 /* the tracks, as on SLOOP: 1 blue, 2 green, 3 yellow, 4 orange (the drums); 5 pink */
-/* the tracks as the player sees them (3.0.1): the four synths 1-4, the drums 5th. Inside, the drums stay track 3 (as
+/* the tracks as the player sees them: the drums 1st, then the four synths 2-5. Inside, the drums stay track 3 (as
  * SLOOP 2.8's: its projects, ours, the import and the per-pattern drum sounds keep that order): POS[t] is where track t
- * is shown, and since it is a swap, POS[p] is also the track shown at p */
-static const uint8_t POS[NTRK] = { 0, 1, 2, 4, 3 };
+ * is shown, AT[p] the track shown at p */
+static const uint8_t POS[NTRK] = { 1, 2, 3, 0, 4 }, AT[NTRK] = { 3, 0, 1, 2, 4 };
 static uint16_t TRK_COL[NTRK] = { RGB(40, 124, 255), RGB(30, 204, 112), RGB(255, 198, 24), RGB(255, 98, 26), RGB(240, 110, 200) };   /* (4.0: SLOOP 2.8.5's) */
 /* HOME > SCREEN > COLOR: the built-in palettes (app/ui.h), then your theme (UI_NTHEMES, when there is one: SLOOP 2.7's
  * theme, or the web editor's) with its tracks' colours */
@@ -3491,8 +3491,8 @@ COLD static void keys(void)
         if (L & (1u << BTN_GLO)) {                           /* MIX */
             layer_used = 1;
             if (k == 1) { ml_on = (uint8_t)!ml_on; ml_pick = 0; say(ml_on ? "MIDI LEARN: TURN A KNOB" : "MIDI LEARN DONE"); continue; }   /* (F#3, as SLOOP) */
-            if (w >= 0 && w < NTRK) seq_mute(&Q, POS[w], !Q.t[POS[w]].mute);
-            if (w >= NTRK && w < 2 * NTRK) solo[POS[w - NTRK]] = (uint8_t)!solo[POS[w - NTRK]];
+            if (w >= 0 && w < NTRK) seq_mute(&Q, AT[w], !Q.t[AT[w]].mute);
+            if (w >= NTRK && w < 2 * NTRK) solo[AT[w - NTRK]] = (uint8_t)!solo[AT[w - NTRK]];
             if (w == 10) seq_fill(&Q, 1);
             if (w == 11) { if (Q.fill_bar) Q.fill_bar = 0; else seq_fill_next_bar(&Q); }
             if (w == 15) tap_tempo();
@@ -4091,7 +4091,7 @@ COLD static void encoders(void)
             /* (3.3.8) it stops at the first and the last track (two testers: going round made track 4 hard to reach live) */
             int np = POS[trk] + d; np = np < 0 ? 0 : np > NTRK - 1 ? NTRK - 1 : np;
             if (np == POS[trk]) continue;
-            select_track(POS[np]);
+            select_track(AT[np]);
             if (sticky == PG_NOTES) { if (is_drum(trk)) sticky = PG_STEPS; ne_step = 0; ne_sub = 0; ne_wrote = 0; }
             continue;
         }

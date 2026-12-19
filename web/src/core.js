@@ -62,7 +62,8 @@ let ask = function (cmd, raw = []) {
 };
 const fail = e => log(L('bad') + (e && e.message || e), 'bad');
 /* ---------------------------------------------------------------- the device */
-const NTRK = 5, SHOWN = [0, 1, 2, 4, 3], DRUM_T = 3;               /* the tracks as the FM-1 shows them: synths 1-4, the drums 5th */
+const NTRK = 5, SHOWN = [3, 0, 1, 2, 4], DRUM_T = 3;               /* the tracks as the FM-1 shows them: the drums 1st, synths 2-5 */
+const SYN_CH = [0, 1, 2, 9, 3];                                     /* each track's MIDI channel: the synths 1-4, the drums 10 (as SLOOP) */
 const TCOL = ['var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t5)', 'var(--t4)'];   /* (by the track inside) */
 const trkName = t => t === DRUM_T ? L('drums') : L('track') + (SHOWN.indexOf(t) + 1);
 const ENGINES = ['ANALOG', 'DRUM', 'DIGITAL', 'LOFI', 'PHASE', 'WHEEL', 'NOISE', 'VOICE', 'TRIO', 'PHYS', 'FM6', 'SAMPLE', 'GRAIN', 'SLICE'];
@@ -110,7 +111,7 @@ async function layerKey(b, k) { await live(1, b, 1); await sleep(40); await live
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* notes to the FM-1 as MIDI: the synths on channels 1-4 (as shown), the drums on 10 (GM) */
 function noteOut(t, n, vel, on) {
-  if (!out) return; const ch = t === DRUM_T ? 9 : SHOWN.indexOf(t);
+  if (!out) return; const ch = SYN_CH[t];
   const k = t === DRUM_T ? GM_PAD[n & 15] : n;
   out.send(on ? [0x90 | ch, k & 127, clamp(vel, 1, 127)] : [0x80 | ch, k & 127, 0]);
 }

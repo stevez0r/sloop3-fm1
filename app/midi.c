@@ -88,8 +88,8 @@ int midi_is_soft_key(const midi_parser *p)
 }
 
 /* ---------------------------------------------------------------- channels, drums */
-/* the tracks as the player sees them (fw/main.c POS): synths 1-4 = tracks 0 1 2 4, the drums (track 3) 5th; a swap,
- * so it maps both ways */
+/* the synths in their order (tracks 0 1 2 4) on channels 1-4, the drums (track 3) on 5 and 10; a swap, so it maps
+ * both ways. (The screen shows the drums 1st since this fork's 3.4.4: fw/main.c POS. MIDI keeps SLOOP's channels.) */
 static const int8_t MIDI_SHOWN[5] = { 0, 1, 2, 4, 3 };
 int midi_track_of(const midi_cfg *c, int ch, int sel, int ntrk)
 {
@@ -99,7 +99,7 @@ int midi_track_of(const midi_cfg *c, int ch, int sel, int ntrk)
     if (ch < ntrk) return ch < 5 ? MIDI_SHOWN[ch] : ch;
     return sel;
 }
-/* the synths shown 1-4 on channels 1-4, the drums on 10 (and on 5, their place on the screen) */
+/* the synths on channels 1-4, the drums on 10 (and on 5) */
 int midi_ch_of_track(int t) { return t == MIDI_DRUM_TRACK ? 9 : t < 5 ? MIDI_SHOWN[t] : t; }
 
 /* the 16 sounds (fw/main.c PAD): KICK KICK2 SNARE CLAP HAT OPEN PEDAL RIM SNR2 TOM-L TOM-H CRASH RIDE SHAKE CONGA BELL */

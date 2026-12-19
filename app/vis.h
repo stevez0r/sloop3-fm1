@@ -14,7 +14,7 @@ extern const uint8_t vis_from12[12];       /* (3.3.6) a style of the twelve (3.0
 extern const char *const vis_name[VIS_N];
 typedef struct {
     const int8_t *ring; uint16_t w;         /* the mix (as if MASTER were full), the next index written */
-    uint16_t col[5];                        /* the tracks as shown: synths 1-4, the drums */
+    uint16_t col[5];                        /* the tracks as shown: the drums, synths 2-5 */
     float lvl[5];                           /* their meters (peaks, 0..1 and over) */
     uint8_t hit[5], vel[5], note[5];        /* notes started (a counter), the last one's velocity and pitch */
     uint8_t kick;                           /* kicks (a counter) */

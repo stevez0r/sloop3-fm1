@@ -57,7 +57,7 @@ static uint16_t ramp(const uint16_t *st, int n, int v)   /* v 0..255 along n sto
     int s = v * (n - 1), i = s >> 8; if (i >= n - 1) return st[n - 1];
     return gfx_mix(st[i], st[i + 1], (unsigned)((s & 255) >> 3));
 }
-static uint16_t hot(int v) { const uint16_t st[5] = { I.col[0], I.col[1], I.col[2], I.col[4], RGB(255, 70, 70) }; return ramp(st, 5, v); }
+static uint16_t hot(int v) { const uint16_t st[5] = { I.col[1], I.col[2], I.col[3], I.col[4], RGB(255, 70, 70) }; return ramp(st, 5, v); }
 static int amp(void) { int lv = 0; for (int i = 0; i < 5; i++) if (M->lv[i] > lv) lv = M->lv[i]; return lv > M->mix ? lv : M->mix; }
 
 /* ---------------------------------------------------------------- once a picture */
@@ -176,7 +176,7 @@ static void vu(void)
 }
 static void lcd(void)
 {
-    uint16_t on = gfx_mix(I.col[1], TXT, 8), off = gfx_mix(BG, on, 3);
+    uint16_t on = gfx_mix(I.col[2], TXT, 8), off = gfx_mix(BG, on, 3);
     gfx_rfill(6, 30, 228, 204, 8, gfx_mix(BG, on, 2));
     int v = I.bpm10; int d[4] = { v / 1000 % 10, v / 100 % 10, v / 10 % 10, v % 10 };
     for (int i = 0; i < 4; i++) seg7(18 + i * 52 + (i == 3 ? 6 : 0), 44, 40, 74, i == 0 && !d[0] ? -1 : d[i], on, off);
@@ -251,7 +251,7 @@ static void arc(float cx, float cy, float r, float w, int a, int len, uint16_t c
     if (len < 1024) { capsule(cx + r * ax, cy + r * ay, cx + r * ax, cy + r * ay, w, col); capsule(cx + r * bx, cy + r * by, cx + r * bx, cy + r * by, w, col); }
 }
 /* the sloop (3.1.6, Sam's choice of four): in the logo's style (flat shapes, white strokes, the dial round them), a
- * mast; aft of it the mainsail in five bands (the tracks, top to bottom: 1 2 3 4 and the drums), its leech curved, on
+ * mast; aft of it the mainsail in five bands (the tracks, top to bottom: the drums, then 2 3 4 5), its leech curved, on
  * its boom; forward a curved jib; the hull, its bow pointed, its keel curved. Curves: quadratic, in the icon's units */
 #define MX 106.0f                                       /* the mast */
 static float qat(float a, float b, float c, float t) { return (1.0f - t) * (1.0f - t) * a + 2.0f * (1.0f - t) * t * b + t * t * c; }
@@ -336,7 +336,7 @@ static void sloop(void)
     float dy = (float)isin((int)(t * 13.0f)) * (1.0f / 32767.0f) * 3.0f, reach[5]; uint16_t bc[5];
     for (int k = 0; k < 5; k++) { reach[k] = 0.35f + 0.65f * (float)M->lv[k] * (1.0f / 255.0f); bc[k] = M->fl[k] > 60 ? gfx_mix(I.col[k], LW, (unsigned)(M->fl[k] >> 4)) : I.col[k]; }
     xf T = { 0.0f, 0.0f, 1.0f };
-    for (int x = 40; x < 200; x += 4) { int y = 196 + (isin(x * 7 + (int)(t * 30.0f)) * (2 + (int)(a * 4.0f)) >> 15); gfx_fill(x, y, 4, 3, gfx_mix(BG, I.col[0], 14)); }
+    for (int x = 40; x < 200; x += 4) { int y = 196 + (isin(x * 7 + (int)(t * 30.0f)) * (2 + (int)(a * 4.0f)) >> 15); gfx_fill(x, y, 4, 3, gfx_mix(BG, I.col[1], 14)); }
     logo(&T, 1.0f, (float)M->mix * (1.0f / 255.0f), gfx_mix(BG, LW, 6), 1.0f, reach, bc, 1.0f, 1.0f, sh, dy);
 }
 /* the start: the logo drawn in, the word "sloop" written, the version (vis_splash_draw for ms since the start) */
