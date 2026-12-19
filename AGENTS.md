@@ -34,12 +34,14 @@ the guide must update them in the same PR.
 | File | Rebuild with |
 |---|---|
 | `firmware/sloop3-fork.area` (m-bootloader, the RemoteFM1 app) | `fw/build.sh`, then `tools/fork_files.sh` |
-| `firmware/sloop3-fork-emulator.fwsc` (FM-1 emulators) | `fw/build.sh`, then `tools/fork_files.sh` |
+| `firmware/sloop3-fork.fwsc` (M-Flasher, FM-1 emulators) | `fw/build.sh`, then `tools/fork_files.sh` |
 | `firmware/installer-sloop3-fork.html` (the installer page) | `fw/build.sh`, then `tools/fork_files.sh` |
 | `editor.html` and `web/editor.html` (the web editor) | `python3 tools/mkeditor.py`, then copy `web/editor.html` to `editor.html` |
 | `docs/guide.html` (the user guide) | `python3 tools/mkguide.py`; after a UI change, `tools/guide_shots.sh` first |
 
-Keep the file names: links outside the repo point at them. Update the "This fork" table in `README.md` when a change
+Keep the file names: links outside the repo point at them. With every firmware change, set `VERSION` in `fw/main.c`
+to the upstream version plus `-F` and the number of the PR that changes it (for example `3.4.4-F7`); keep it at most
+10 characters so HOME > SYSTEM shows it whole. Update the "This fork" table in `README.md` when a change
 is user-visible.
 
 ## Writing the guide

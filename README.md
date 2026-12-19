@@ -20,12 +20,13 @@ Ready-to-use files, rebuilt with every change (`fw/build.sh`, then `tools/fork_f
 |---|---|
 | [`firmware/installer-sloop3-fork.html`](firmware/installer-sloop3-fork.html) | Installing on an FM-1 from Chrome or Edge |
 | [`firmware/sloop3-fork.area`](firmware/sloop3-fork.area) | m-bootloader and the RemoteFM1 app |
-| [`firmware/sloop3-fork-emulator.fwsc`](firmware/sloop3-fork-emulator.fwsc) | FM-1 emulators only (fm1-emu, the RemoteFM1 site) |
+| [`firmware/sloop3-fork.fwsc`](firmware/sloop3-fork.fwsc) | M-Flasher, and FM-1 emulators (fm1-emu, the RemoteFM1 site) |
 | [`editor.html`](editor.html) | The web editor |
 | [`docs/guide.html`](docs/guide.html) | The user guide, offline |
 
-The `.area` and the installer work on both FM-1 generations (Puya P25Q80H and UCUN UC25HQ80 flash). Don't install the
-`.fwsc` on a real FM-1: it's packaged for emulators.
+All three work on both FM-1 generations (Puya P25Q80H and UCUN UC25HQ80 flash) and need m-bootloader on the FM-1.
+M-Flasher installs the `.fwsc`'s app area only (from 0x4000) and leaves m-bootloader in place. Fork builds show their
+version as `3.4.4-F<n>` in HOME > SYSTEM, so you can tell which one is installed.
 
 > **⚠ Public beta.** SLOOP 3 plays like SLOOP 2.8, but almost every line is new: the sound engine, the sequencer and
 > the interface were written again, from zero. It is being tested on real FM-1s right now. **Expect bugs, keep
