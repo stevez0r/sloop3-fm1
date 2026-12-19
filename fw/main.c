@@ -4088,8 +4088,8 @@ COLD static void encoders(void)
             continue;
         }
         if (e == ENC_ALGORITHM) {
-            /* (3.3.8) it stops at the first and the last track (two testers: going round made track 4 hard to reach live) */
-            int np = POS[trk] + d; np = np < 0 ? 0 : np > NTRK - 1 ? NTRK - 1 : np;
+            /* it goes round: past the last track to the first, and back (this fork; upstream 3.3.8 stops at the ends) */
+            int np = ((POS[trk] + d) % NTRK + NTRK) % NTRK;
             if (np == POS[trk]) continue;
             select_track(AT[np]);
             if (sticky == PG_NOTES) { if (is_drum(trk)) sticky = PG_STEPS; ne_step = 0; ne_sub = 0; ne_wrote = 0; }
