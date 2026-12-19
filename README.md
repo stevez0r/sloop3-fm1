@@ -3,6 +3,19 @@
 **A free groovebox firmware for the M-VAVE FM-1, rewritten from scratch.** Five tracks, 13 sound engines, 153
 sounds, 46 drum kits, a step sequencer with a piano roll, 27 punch-in effects, six visualisers and a web editor.
 
+## This fork
+
+This is [stevez0r/sloop3-fm1](https://github.com/stevez0r/sloop3-fm1), a fork of
+[isod89/sloop3-fm1](https://github.com/isod89/sloop3-fm1). It tracks upstream SLOOP 3 and adds:
+
+| Change | What's different |
+|---|---|
+| [User guide](https://stevez0r.github.io/sloop3-fm1/) | A beginner's guide to SLOOP 3 on the FM-1, with screens taken from the firmware. Source: `docs/guide/guide.src.html`, built to `docs/guide.html`. |
+| Drums on track 1 | The screen, keys, and web editor show the drum track first, then the four synths as tracks 2–5. Projects, SLOOP 2.8 imports, and MIDI channels are unchanged: the synths stay on channels 1–4 and the drums on 10 (or 5). |
+
+To build the fork's firmware, see [The firmware](#the-firmware). The same `build/fw/fw.area` installs on both FM-1
+generations (Puya P25Q80H and UCUN UC25HQ80 flash).
+
 > **⚠ Public beta.** SLOOP 3 plays like SLOOP 2.8, but almost every line is new: the sound engine, the sequencer and
 > the interface were written again, from zero. It is being tested on real FM-1s right now. **Expect bugs, keep
 > backups, and don't rely on it on stage yet.** Please [report what you find](../../issues/new/choose).
@@ -23,6 +36,22 @@ m-bootloader)
 **[The user guide →](https://stevez0r.github.io/sloop3-fm1/)** (new to the FM-1: start here) · **[What changed from SLOOP 2.8 →](docs/GUIDE.md)** · **[The web editor →](https://isod89.github.io/sloop3-fm1/editor.html)**
 
 ## What's new
+
+**3.4.4: no more crackle on the drums' grid with a full pattern.** Each screen read every step of the playing
+pattern once per step and per sound (256 times for the drums' grid), a few milliseconds with a full pattern on top of
+a heavy sound: the half came late, a crackle a quarter of a second apart. The screen's steps are now read in one pass
+(`seq_cells_get`), 10 to 20 times less work on every page. Checked in the twin, every page of a full project with a
+heavy sound: 37 late halves before (10 on the drums' grid), none after.
+
+If SLOOP 3 ever restarts by itself, **GLO > SYSTEM** (3/9) now shows the whole report until you power off, e.g.
+"RESTART IN MIX/FX · ECHO · 3 MIN · CPU 97% · 24 V · R04": please paste it in an issue.
+
+**3.4.3: no more crackle when you save.** Saving made the whole project's bytes in one go, more than the sound's
+5.8 ms between two halves (tens of ms for a large project): the output played the last half again, a crackle. The
+sound is now served from inside every long job (writing or reading the project, checking a saved copy, between the
+screen's parts), a project opened or a new one fades out and stays silent while it loads, and a save that would have
+to erase the flash while it plays (rare) waits for the stop ("SAVED WHEN YOU STOP"). Checked in the twin with the
+FM-1's slow work priced in: 19 late halves before, none after.
 
 **3.4.2: the issues.** A song changing a track's engine between patterns plays step 1 again (#24); ratchets follow
 the swing (#17); a track keeps to the beat when its DIV changes while playing (#18, #26); the arpeggiator's and the

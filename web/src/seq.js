@@ -257,7 +257,7 @@ async function midiFile(pat) {
     const tracks = []; let bpm = 120;
     for (const t of SHOWN) {
       const P = await patRead(t, pat); bpm = P.bpm || bpm;
-      const ch = t === DRUM_T ? 9 : SHOWN.indexOf(t), ev = [], end = P.steps * 96;
+      const ch = SYN_CH[t], ev = [], end = P.steps * 96;
       for (const n of P.notes) { const k = t === DRUM_T ? GM_PAD[n.note & 15] : n.note, off = Math.min(end, n.at + Math.max(1, t === DRUM_T ? 48 : n.len)); ev.push([n.at, 1, [0x90 | ch, k, clamp(n.vel, 1, 127)]], [off, 0, [0x80 | ch, k, 0]]); }
       ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
       const nm = t === DRUM_T ? 'DRUMS' : 'TRACK ' + (SHOWN.indexOf(t) + 1), d = [0, 0xFF, 0x03, ...vlq(nm.length), ...[...nm].map(c => c.charCodeAt(0))];
