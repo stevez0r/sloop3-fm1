@@ -285,6 +285,7 @@ static void sc_boot(void)                     /* a blank FM-1: it starts, it pla
 {
     boot_wait();
     EXPECT(tw_audio_on, "no sound started");
+    EXPECT(POS[trk] == 0 && is_drum(trk), "the start is not on track 1, the drums (shown %d)", POS[trk] + 1);
     shot("boot");                                         /* (the start's logo, 3.1.6; 3.3: no popup with the version after it) */
     EXPECT(splash_on, "the start: no logo");
     for (int i = 0; i < 400 && splash_on; i++) wait_ms(10);
@@ -342,6 +343,7 @@ static void sc_pages(void)                    /* every button's pages, each draw
 static void sc_record(void)                   /* REC: notes played go in; SEQ steps; undo; save and back */
 {
     boot_wait();
+    select_track(0);                                  /* (a synth track: the start is on the drums) */
     /* 3.3.7: a tester's report: "when recording a chord loop, the chords stack up with time". A new project takes
      * on the steps (QUANT ON, as SLOOP 2.8); the same chord played on 3 loops in a row is written once */
     {
@@ -943,6 +945,7 @@ static void sc_calib(void)
 static void sc_settings(void)
 {
     boot_wait();
+    select_track(0);                                  /* (a synth track: the start is on the drums) */
     /* (3.3.8, as SLOOP 2.8.5) HOME tapped: no menu, no flash of it; HOME + SELECT: the menu, open when let go */
     { int flash = 0; press(B_HOME); for (int i = 0; i < 25; i++) { wait_ms(10); flash += V.page != UI_TRACKS && V.page != UI_VIS && sticky == PG_TRACKS; } release(B_HOME); wait_ms(300);
       EXPECT(!menu_on && !flash, "HOME tapped: the menu (%d) or a flash of it (%d frames)", menu_on, flash); if (vis_on) { tap(B_HOME); wait_ms(200); } }
@@ -2500,6 +2503,7 @@ static void sc_ukit(void)
 static void sc_sounds(void)
 {
     boot_wait();
+    select_track(0);                                  /* (a synth track: the start is on the drums) */
     uint8_t raw[700], rep[700]; uint32_t rn, m;
     /* the bank: 20 voices in B1..B20, as editor-sloop3.html writes it (begin, the bytes, end) */
     static uint8_t img[XB_FM6_LEN];
@@ -3076,7 +3080,7 @@ static void sc_guide(void)
     wait_ms(1100); shot("g-logo");                                   /* the logo drawing itself in */
     boot_wait(); for (int i = 0; i < 400 && splash_on; i++) wait_ms(10); wait_ms(300);
     int dt = 0; for (int t = 0; t < NTRK; t++) if (is_drum(t)) dt = t;
-    g_bpm = Q.bpm; go_trk(0); gshot("g-tracks");
+    g_bpm = Q.bpm; go_trk(AT[0]); gshot("g-tracks");        /* (as it starts: track 1, the drums) */
     /* the sequencer's sheets, stopped (the note's sheet, OCT+ held) */
     tap(B_SEQ); wait_ms(300); turn(ENC_SELECT, -12); wait_ms(300); gshot("g-notes");
     press(B_OCTU); wait_ms(800); shot("g-notes-sheet"); release(B_OCTU); wait_ms(300); tap(B_OCTU); wait_ms(300);
