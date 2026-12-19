@@ -327,12 +327,14 @@ static void sc_pages(void)                    /* every button's pages, each draw
     }
     hold(B_HOME, 900); shot("home-held");                 /* (3.3.8: the menu, open) */
     turn(ENC_SELECT, 1); wait_ms(300); shot("home-menu"); tap(B_HOME); wait_ms(300);
-    for (int t = 0; t < 5; t++) { turn(ENC_ALGORITHM, 1); wait_ms(100); }
-    EXPECT(POS[trk] == NTRK - 1, "ALGORITHM: not stopped on the last track (shown %d)", POS[trk] + 1);   /* (3.3.8: it no longer goes round) */
+    /* ALGORITHM goes round: up from the first track to the last, down from the last to the first */
+    while (POS[trk] != 0) { turn(ENC_ALGORITHM, -1); wait_ms(100); }
+    turn(ENC_ALGORITHM, -1); wait_ms(100);
+    EXPECT(POS[trk] == NTRK - 1, "ALGORITHM: up from the first track, not on the last (shown %d)", POS[trk] + 1);
     turn(ENC_ALGORITHM, 1); wait_ms(100);
-    EXPECT(POS[trk] == NTRK - 1, "ALGORITHM went round past the last track (shown %d)", POS[trk] + 1);
-    for (int t = 0; t < 6; t++) { turn(ENC_ALGORITHM, -1); wait_ms(100); }
-    EXPECT(POS[trk] == 0, "ALGORITHM: not stopped on the first track (shown %d)", POS[trk] + 1);
+    EXPECT(POS[trk] == 0, "ALGORITHM: down from the last track, not on the first (shown %d)", POS[trk] + 1);
+    for (int t = 0; t < NTRK - 1; t++) { turn(ENC_ALGORITHM, 1); wait_ms(100); }
+    EXPECT(POS[trk] == NTRK - 1, "ALGORITHM: four down from the first, not on the last (shown %d)", POS[trk] + 1);
     for (int p = 0; p < 20; p++) turn(ENC_PRESETS, 1);
     shot("presets");
     check_project_roundtrip("after the pages");

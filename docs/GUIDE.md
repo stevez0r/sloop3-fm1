@@ -143,7 +143,7 @@ power-on (SPEAKER LOWCUT ON: HOME > AUDIO).
 
 | Where | What |
 |---|---|
-| ALGORITHM / PRESETS / SELECT | the track (it stops at track 1 and track 5) / its sound (**PRESETS opens SOUNDS**, above) / the next or previous page of the button you tapped (it stops at the ends) |
+| ALGORITHM / PRESETS / SELECT | the track (past track 5 it goes round to track 1, and back) / its sound (**PRESETS opens SOUNDS**, above) / the next or previous page of the button you tapped (it stops at the ends) |
 | The main screen (TRACKS) | KNOB 1 **SWING**, KNOB 2 the track's **LEVEL**, KNOB 3 its **STEPS**, KNOB 4 its **PAN**. Top right: the playing pattern's number in a square, in the track's colour (yellow while it waits for the bar), the battery under it |
 | 5 tracks | the drums on 1, the synths on 2–5 (the last, pink, is one more synth). In MIDI: the synths on channels 1–4, the drums on 5 or 10 (out: 10) |
 | EDIT tapped | EDIT 1, EDIT 2 (the engine's values), FILTER (ANALOG), VOICE (VCE GLD GLMOD PRIO), VOICE 2 (TRIM DTUNE PAN MUTE), SOUNDS. The drums: the DRUMS grid, KIT, SOUND |

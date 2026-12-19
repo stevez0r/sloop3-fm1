@@ -12,6 +12,7 @@ This is [stevez0r/sloop3-fm1](https://github.com/stevez0r/sloop3-fm1), a fork of
 |---|---|
 | [User guide](https://stevez0r.github.io/sloop3-fm1/) | A beginner's guide to SLOOP 3 on the FM-1, with screens taken from the firmware. Source: `docs/guide/guide.src.html`, built to `docs/guide.html`. |
 | Drums on track 1 | The screen, keys, and web editor show the drum track first, then the four synths as tracks 2–5. Projects, SLOOP 2.8 imports, and MIDI channels are unchanged: the synths stay on channels 1–4 and the drums on 10 (or 5). |
+| Track selection goes round | Turning `ALGORITHM` past track 5 selects track 1, and back past track 1 selects track 5, on every screen. Upstream stops at the ends. |
 
 To build the fork's firmware, see [The firmware](#the-firmware). The same `build/fw/fw.area` installs on both FM-1
 generations (Puya P25Q80H and UCUN UC25HQ80 flash).
