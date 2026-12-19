@@ -26,6 +26,22 @@ The account rules in `~/GitHub/AGENTS.md` also apply. Run `gh-whoami` before the
 screenshots again from the firmware (after a UI change), run `tools/guide_shots.sh`. Pushing `docs/guide.html` to
 `main` publishes it at https://stevez0r.github.io/sloop3-fm1/ (`.github/workflows/pages.yml`).
 
+## The built files must stay current
+
+These files are committed so they can be used without building. Every change to the firmware, the web editor, or
+the guide must update them in the same PR.
+
+| File | Rebuild with |
+|---|---|
+| `firmware/sloop3-fork.area` (m-bootloader, the RemoteFM1 app) | `fw/build.sh`, then `tools/fork_files.sh` |
+| `firmware/sloop3-fork-emulator.fwsc` (FM-1 emulators) | `fw/build.sh`, then `tools/fork_files.sh` |
+| `firmware/installer-sloop3-fork.html` (the installer page) | `fw/build.sh`, then `tools/fork_files.sh` |
+| `editor.html` and `web/editor.html` (the web editor) | `python3 tools/mkeditor.py`, then copy `web/editor.html` to `editor.html` |
+| `docs/guide.html` (the user guide) | `python3 tools/mkguide.py`; after a UI change, `tools/guide_shots.sh` first |
+
+Keep the file names: links outside the repo point at them. Update the "This fork" table in `README.md` when a change
+is user-visible.
+
 ## Writing the guide
 
 These rules cover `docs/guide/guide.src.html`, `README.md` and anything else written for people who use SLOOP. The

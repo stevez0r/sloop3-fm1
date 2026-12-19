@@ -260,7 +260,7 @@ static const pdesc SP_UI[SP_N] = {
     [SP_IC] = { "C", PF_PCT, 0, 0 }, [SP_IMIX] = { "MIX", PF_PCT, 0, 0 }, [SP_SLCR] = { "SLCR", PF_LIST, 3, N_SLCR },
     [SP_SLPAT] = { "PAT", PF_NUM, 0, 0 }, [SP_SLRATE] = { "RATE", PF_LIST, 6, N_SLDIV }, [SP_SLDEPTH] = { "DEPTH", PF_PCT, 0, 0 },
 };
-static int trk;                                                        /* (the track chosen: below) */
+static int trk = 3;                                                    /* (the track chosen: below; at the start the drums, shown 1st: POS) */
 COLD static const pdesc *pdesc_of(int engine, int k)
 {
     static const pdesc none = { "", PF_NUM, 0, 0 };
@@ -776,7 +776,7 @@ COLD static char *cond_name(char *p, int c)       /* in words: the screen says w
 }
 static int hold_step = -1, hold_erase;      /* the step held in SEQ, and whether its release erases it */
 static uint16_t hold_more; static int hold_page;   /* other steps held with it (bits of a page): edited together */
-static int lock_param = 6;                  /* the parameter PRESETS locks on a step held (the last turned) */
+static int lock_param = 0;                  /* the parameter PRESETS locks on a step held (the last turned; the drums' first, as select_track sets) */
 
 /* ---------------------------------------------------------------- messages, pages, layers
  * 3.3: two kinds. say(): what just changed (a mode, a value, a tip): a line in the page's own title, 1.5 s, nothing
